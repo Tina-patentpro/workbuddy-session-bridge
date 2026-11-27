@@ -39,6 +39,10 @@
 
 **实际用法。** 在一次人工触发的文档整理中，Codex 将任务投递给指定 WorkBuddy 会话。WorkBuddy 主动领取、提交文稿并按同一指令 ID 回填。Codex 核对了回执和产物。
 
+[![文档交接演示：投递、领取、回填并打开 demo-summary.md 核对](docs/demo/handoff-demo.png)](docs/demo/handoff-demo.gif)
+
+[看 10 秒交接演示](docs/demo/handoff-demo.gif)。动图用虚构材料在临时队列离线复现了投递、领取、回填和文件核对。
+
 **跟做。** 先在同一台电脑上[安装与配置双端](#快速开始)，让它们使用[同一个本地队列](docs/installation.md#核对同一个队列)。选一个专用的 WorkBuddy 会话和测试输出文件。把示例里的会话 ID 和路径替换成自己的值。
 
 1. 在 **Codex** 中输入：
