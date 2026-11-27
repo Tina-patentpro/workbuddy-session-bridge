@@ -2,7 +2,7 @@
 
 **在 Codex 查 WorkBuddy 的本地会话，也可以让 WorkBuddy 接手一项任务并回填结果。**
 
-[下载源码试用](https://github.com/Tina-patentpro/workbuddy-session-bridge/archive/refs/heads/main.zip) · [看 8 秒演示](docs/demo/mcp-read-session.gif) · [安装指南](#快速开始) · [反馈问题](https://github.com/Tina-patentpro/workbuddy-session-bridge/issues)
+[下载源码试用](https://github.com/Tina-patentpro/workbuddy-session-bridge/archive/refs/heads/main.zip) · [看 8 秒演示](docs/demo/mcp-read-session.gif) · [实际场景与跟做](#两种用法) · [安装指南](#快速开始) · [反馈问题](https://github.com/Tina-patentpro/workbuddy-session-bridge/issues)
 
 ## 先试本地只读演示
 
@@ -23,23 +23,33 @@
 
 ## 两种用法
 
-### 在 Codex 查自己的 WorkBuddy 历史
+下面两种用法已有 macOS 实测。跟做可以使用虚构材料。
 
-如果想找回上次讨论的结论，在保存 WorkBuddy 会话的电脑上配置 **Codex 侧 Skill 和 MCP**。验连后可在 Codex 里输入：
+### 在 Codex 找回上次讨论的结论
 
-> 用会话桥列出最近五个 WorkBuddy 会话，只读取记录。
+**实际用法。** 在 Codex 列出 WorkBuddy 的本机会话，选中一条会话后读回实际消息，接着上次讨论继续做事。
 
-可以再按关键词搜索，或用会话 ID 读取详情。[从 Codex 安装](docs/installation.md#先从-codex-开始)
+**跟做。** 在保存 WorkBuddy 会话的同一台电脑上，只需[配置 Codex 侧 Skill 和 MCP](docs/installation.md#先从-codex-开始)。在 Codex 中输入：
 
-### 把一项任务交给 WorkBuddy
+> 用会话桥列出最近五个 WorkBuddy 会话，只读取记录。把会话 ID 列出来，等我选定后读取那条会话的最后两条消息。
 
-如果想把一份示例文档交给 WorkBuddy 整理，在同一台电脑上配置 **两端 Skill 和 MCP**，并让两端指向同一个本地队列。
+**成功标志。** 选一条至少有两条消息的会话，确认返回内容与会话记录一致。如果手边没有 WorkBuddy 会话，可以先跑上面的[本地只读演示](#先试本地只读演示)。
 
-1. Codex 投递，保存返回的 `instructionId`。
-2. 在目标 WorkBuddy 会话里主动领取并执行。
-3. WorkBuddy 按同一 ID 回填。Codex 核对回执与产物。
+### 把一项文档任务交给 WorkBuddy
 
-`queued` 表示任务已入队，等待领取。投递不会启动 WorkBuddy。回填后仍需要核对产物。[按指南试一次交接](docs/installation.md#第一次使用)
+**实际用法。** 在一次人工触发的文档整理中，Codex 将任务投递给指定 WorkBuddy 会话。WorkBuddy 主动领取、提交文稿并按同一指令 ID 回填。Codex 核对了回执和产物。
+
+**跟做。** 先在同一台电脑上[安装与配置双端](#快速开始)，让它们使用[同一个本地队列](docs/installation.md#核对同一个队列)。选一个专用的 WorkBuddy 会话和测试输出文件。把示例里的会话 ID 和路径替换成自己的值。
+
+1. 在 **Codex** 中输入：
+
+   > 把 DEMO-001 一次性投递给「目标会话 ID」。用这段示例材料生成三行摘要：“外壳改为铝材。耐热数据待补。下次核对材料清单。”输出到「测试目录」里的 demo-summary.md。告诉我返回的 instructionId。
+
+2. 在 **目标 WorkBuddy 会话** 中输入：
+
+   > 只处理已授权的 DEMO-001。先只读预览，核对指令 ID 为「Codex 返回的 instructionId」，并确认本会话只有这条获准任务可取。条件满足后再领取并执行，用同一个 ID 回填结果和文件路径。
+
+**成功标志。** 同一 `instructionId` 有 `done` 回执，且你能打开 `demo-summary.md`，核对内容和保存位置。`queued` 表示已入队，等待 WorkBuddy 主动领取。[完整交接步骤](docs/installation.md#第一次使用)
 
 ## 快速开始
 
@@ -56,7 +66,7 @@
 
 - 连接器只读本机会话，可写入自己的队列目录。消息读入客户端后，按该客户端及所用模型的配置处理。
 - 取件按 `sessionId` 筛选。只读预览使用 `markPicked:false`，预览不会锁定指令。领单前请确认目标会话中只有获准任务可取。超时先按原 ID 核对回执与产物。
-- 公开样例已从下载的 ZIP 跑通。两端 Skill 安装包与配置已有静态核对，完整的客户端实装路线仍待验证。[验证与排查说明](docs/installation.md#更新与排查)
+- 已从公开 ZIP 跑通只读示例。在 macOS 核对了 Codex 的 Skill 加载与只读调用、WorkBuddy 的已装 Skill 和工具发现。[验证与排查说明](docs/installation.md#更新与排查)
 
 <details>
 <summary>开发与验证</summary>
