@@ -4,7 +4,24 @@
 
 连接器是运行在同一台电脑上的 MCP stdio 服务。需要 Node.js 18 或更高版本，零第三方依赖。可从 Codex 或 WorkBuddy 任一端开始安装。
 
-[从 Codex 开始](docs/installation.md#先从-codex-开始) · [从 WorkBuddy 开始](docs/installation.md#先从-workbuddy-开始) · [配置与验连](docs/installation.md#核对同一个队列) · [反馈问题](https://github.com/Tina-patentpro/workbuddy-session-bridge/issues)
+[先试本地只读演示](#先试本地只读演示) · [从 Codex 开始](docs/installation.md#先从-codex-开始) · [从 WorkBuddy 开始](docs/installation.md#先从-workbuddy-开始) · [配置与验连](docs/installation.md#核对同一个队列) · [反馈问题](https://github.com/Tina-patentpro/workbuddy-session-bridge/issues)
+
+## 先试本地只读演示
+
+![实际 MCP Inspector 界面，连接器用 wb_read_session 返回示例会话的两条消息](docs/demo/mcp-read-session.png)
+
+[查看 8 秒操作动图](docs/demo/mcp-read-session.gif)。界面为 MCP Inspector 实拍，连接器实际读取了虚构会话 `demo-session`。
+
+1. 用 GitHub **Code → Download ZIP** 下载源码并解压，或用 Git 克隆本仓库。
+2. 在仓库目录用 Node.js 18 或更高版本运行：
+
+   ```sh
+   node docs/demo/read-only.cjs
+   ```
+
+   看到 `MCP 已连接`、`demo-session` 和两条样例消息就跑通了。脚本只读取临时样例，无需安装 Codex、WorkBuddy 或 MCP Inspector，无需账号或模型调用，也没有任务入队。
+
+3. 想查自己的 WorkBuddy 会话，再 [安装并配置 Codex 侧](docs/installation.md#先从-codex-开始)。想交接任务，则按指南配置两端并核对 [同一个本地队列](docs/installation.md#核对同一个队列)。
 
 ## 两种用法
 
