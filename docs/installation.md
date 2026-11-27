@@ -1,37 +1,45 @@
 # 从 Codex 或 WorkBuddy 开始安装
 
-连接器在同一台电脑上通过本地 MCP 服务共享任务队列。任选一端先装 Skill，它就能指导后续配置和安装另一端 Skill。Skill 提供操作指引，MCP 提供会话读取、任务投递、领取和回填工具。
+Skill 提供操作指引，MCP 提供会话读取和任务交接工具。连接器与 WorkBuddy 会话资料位于同一台电脑。先选你要做的事：
 
-| 你要做什么 | 需要配置 |
-| --- | --- |
-| 在 Codex 查看、搜索 WorkBuddy 的本机会话 | Codex Skill 和 Codex 侧 MCP |
-| Codex 派任务，WorkBuddy 领取、执行并回填 | 两端 Skill、两端 MCP，以及同一个本地队列目录 |
+- [只查历史](#只查历史) · 配置 Codex 侧 Skill 和 MCP。
+- [双端交接](#双端交接) · 配置两端 Skill 和 MCP，并使用同一个本地队列。
+
+## 只查历史
+
+1. 在保存 WorkBuddy 会话记录的电脑上[准备本地运行环境](#准备本地运行环境)。
+2. [安装 Codex Skill](#先从-codex-开始)，再[配置 Codex MCP](#配置-codex-mcp)。
+3. 重开 Codex。在新会话中输入：
+
+   > 用会话桥列出最近五个 WorkBuddy 会话，只读取记录。告诉我每条会话的 ID，等我选定后再读消息。
+
+   列表由 `wb_list_sessions({limit:5,includeCounts:false})` 返回。选中会话后，按返回的 `conversationId` 调用 `wb_read_session`。确认能读到所选会话的消息，Codex 侧配置即完成。只查历史所需的步骤到这里结束。
+
+## 双端交接
+
+1. 在同一台电脑上[准备 Node.js 和连接器源码](#准备本地运行环境)。两端可以共用一份源码。
+2. 安装 [Codex Skill](#先从-codex-开始) 和 [WorkBuddy 取件 Skill](#先从-workbuddy-开始)，可从任一端先装。
+3. [配置 Codex MCP](#配置-codex-mcp) 和 [WorkBuddy MCP](#配置-workbuddy-mcp)。已有 Codex 侧只读配置时，从 WorkBuddy 侧继续。
+4. 重开客户端，[核对两端指向同一个队列](#核对同一个队列)，再[查找目标会话 ID](#查找目标会话-id)。
+5. 按[首次交接步骤](#第一次使用)用无敏感信息的材料跟做一次。
 
 ## 先从 Codex 开始
 
 1. [下载 Codex Skill 0.1.0](../skills/packages/codex-workbuddy-bridge-0.1.0.zip?raw=true)，解压得到 `codex-workbuddy-bridge` 目录。
-2. 将整个目录放到用户级 `~/.agents/skills/` 下。Windows 对应 `%USERPROFILE%\.agents\skills\`。最终文件应为 `~/.agents/skills/codex-workbuddy-bridge/SKILL.md`。已下载完整仓库、只在该仓库使用时，也可直接使用仓库自带的 `.agents/skills/codex-workbuddy-bridge/`，在该仓库目录打开 Codex。
-3. 新开 Codex 会话，输入下面这句话。
+2. 将整个目录放到用户级 `~/.agents/skills/` 下。Windows 对应 `%USERPROFILE%\.agents\skills\`。最终文件应为 `~/.agents/skills/codex-workbuddy-bridge/SKILL.md`。已下载完整仓库且只在该仓库使用时，可以在仓库目录打开 Codex，使用自带的 `.agents/skills/codex-workbuddy-bridge/`。
+3. 新开 Codex 会话。需要安装引导时可调用 `$codex-workbuddy-bridge`，告诉它你要「只查本地历史」或「配置双端交接」。
 
-   > 使用 $codex-workbuddy-bridge 指导我安装并配置 MCP。我想从 Codex 给 WorkBuddy 派任务，请同时指导我安装 WorkBuddy 取件 Skill。先用只读工具验连。
-
-4. 按下面的配置步骤准备源码、配置两端 MCP，并将 [WorkBuddy Skill 0.1.2](../skills/packages/workbuddy-bridge-consumer-0.1.2.zip?raw=true) 上传到 WorkBuddy。
-
-只查历史时，可以把第 3 步改成「使用 $codex-workbuddy-bridge 指导我配置 MCP，只在 Codex 读取 WorkBuddy 本地历史」。
+安装后可[配置 Codex MCP](#配置-codex-mcp)，再回到所选路线的检查步骤。[只查历史](#只查历史) · [双端交接](#双端交接)
 
 ## 先从 WorkBuddy 开始
 
 1. [下载 WorkBuddy Skill 0.1.2](../skills/packages/workbuddy-bridge-consumer-0.1.2.zip?raw=true)，保留 ZIP 用于上传。
 2. 在 WorkBuddy 桌面端进入「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择该 ZIP。在「已安装」中确认「WorkBuddy 会话桥取件」已启用。
-3. 在本地会话中输入下面这句话。
-
-   > 使用 WorkBuddy 会话桥取件 Skill 指导我配置本地 MCP，再指导我在 Codex 中安装配套 Skill、配置同一个 MCP。先用只读工具验连。
-
-4. 按下方配置准备源码与 WorkBuddy MCP，再下载 [Codex Skill 0.1.0](../skills/packages/codex-workbuddy-bridge-0.1.0.zip?raw=true)，按上一节放入 Codex 的 Skill 目录。新开 Codex 会话调用 `$codex-workbuddy-bridge`。
+3. 在本地会话中可以用 `/` 菜单选择「WorkBuddy 会话桥取件」，获取 MCP 和对端安装指引。[配置 WorkBuddy MCP](#配置-workbuddy-mcp)后回到[双端交接清单](#双端交接)。
 
 ## 准备本地运行环境
 
-安装并登录你要使用的 Codex 和 WorkBuddy 客户端。在同一台电脑上保存一份连接器源码，两端可共用这份源码。
+把连接器源码保存在 WorkBuddy 会话记录所在的电脑上。只查历史时，用 Codex 侧读取该电脑上已有的会话。交接任务时，使用同一台电脑上的 Codex 和 WorkBuddy 客户端，两端可共用一份源码。
 
 可通过仓库页面的 **Code → Download ZIP** 下载解压，也可以运行下面的命令。
 
@@ -63,7 +71,7 @@ command = 'C:\Program Files\nodejs\node.exe'
 args = ['D:\tools\workbuddy-session-bridge\server.js']
 ```
 
-CLI 用户也可选择 `codex mcp add workbuddy-session-bridge -- "/absolute/path/to/node" "/absolute/path/to/workbuddy-session-bridge/server.js"`。已有同名条目时先核对并更新所需字段。重开 Codex 后，请它调用 `wb_bridge_info({})`。`codex mcp list` 可检查服务登记，实际工具调用用于确认当前会话验连。
+CLI 用户也可选择 `codex mcp add workbuddy-session-bridge -- "/absolute/path/to/node" "/absolute/path/to/workbuddy-session-bridge/server.js"`。已有同名条目时先核对并更新所需字段。重开 Codex 后，按[只查历史](#只查历史)读一条会话，或按[双端交接](#双端交接)核对队列。`codex mcp list` 可检查服务登记。
 
 ## 配置 WorkBuddy MCP
 
@@ -95,7 +103,7 @@ Windows 的 JSON 路径需要双反斜杠。命令和参数各自是一个字符
 }
 ```
 
-重开 WorkBuddy，在目标本地会话中请它调用 `wb_bridge_info({})`。
+重开 WorkBuddy，继续[核对同一个队列](#核对同一个队列)。
 
 ## 核对同一个队列
 
@@ -110,15 +118,23 @@ WB_BRIDGE_STORE = '/absolute/path/to/shared-queue'
 
 WorkBuddy 在对应服务条目中增加 `env` 对象，例如 `"env":{"WB_BRIDGE_STORE":"/absolute/path/to/shared-queue"}`。Windows JSON 路径仍需双反斜杠。两端保存后重新验连，核对实际返回路径。`WB_BRIDGE_STORE` 指向目录。日常配置应使用日常队列，`TASK=1` 是测试隔离选项。
 
+## 查找目标会话 ID
+
+1. 在 WorkBuddy 中选一个已有消息的专用测试会话，记下聊天正文里一句近期、好辨认的测试文字，例如「样例铝壳复核」。
+2. 在 Codex 中输入下面的提示，把示例文字换成你自己的：
+
+   > 用会话桥只读搜索 WorkBuddy 会话中的「样例铝壳复核」，列出匹配的 conversationId。读回候选会话里的这条消息，帮我确认目标会话。
+
+   使用 `wb_search_sessions({keyword:"样例铝壳复核"})` 搜索，再用命中的 `conversationId` 调用 `wb_read_session`。若多条命中指向同一个 ID，可按同一会话核对。若多个会话匹配，请用另一句测试文字缩小范围。搜索覆盖近期会话及文件尾部。没搜到时，可列出最近会话，用 `wb_read_session` 只读核对候选；macOS 返回 `indexSource:"project-scan"` 时也可按消息内容核对。
+3. 确认后，把这个 `conversationId` 填作投递的 `sessionId`。如果还不能唯一确认目标会话，停在只读核对。投递以后才会拿到 `instructionId`，用它追踪本次交接。
+
 ## 第一次使用
 
-先做只读检查，再选择一项具体任务。
+完成[双端配置](#双端交接)并[核对目标会话 ID](#查找目标会话-id)后，用[首页的文档交接示例](../README.md#把一项文档任务交给-workbuddy)跟做：
 
-1. 在 Codex 中说「用会话桥列出最近五个 WorkBuddy 会话」。对应工具为 `wb_list_sessions({limit:5,includeCounts:false})`。需要精读时用列表返回的 `conversationId` 调用 `wb_read_session`。macOS 可能返回 `indexSource:"project-scan"`，结合实际会话列表判断读取是否可用。
-2. 在 WorkBuddy 的目标会话中确认实际会话 ID。对话标题和业务任务编号各有用途，投递的 `sessionId` 应绑定实际会话。仅查看时说「看看发给当前会话的待处理任务，只做只读预览」，明确使用 `markPicked:false`。
-3. 选定一个专用目标会话、一项任务及允许的输入输出。在 Codex 中说「将业务任务 DEMO-001 投递给已确认会话 SESSION_ID，仅在指定输出文件写三行摘要，投递一次」。把 `SESSION_ID` 和文件路径换成实际值。Codex 记录返回的 `instructionId`。
-4. 在那个 WorkBuddy 会话中说「领取并执行刚才授权的 DEMO-001，核对指令 ID，完成后用同一 ID 回填」。WorkBuddy 会话需由用户触发主动取件。接口按会话筛选，预览不会锁定某个指令 ID，首次任务使用只有获准任务的专用会话。
-5. Codex 根据具名回执核对指令 ID、业务编号、会话和产物，分别报告队列状态及产物验收结果。`queued` 表示已入队，`done` 表示队列已回填。统计计数仅提供汇总。
+1. 在 Codex 中把 `DEMO-001` 投递一次。填入已确认的 `sessionId`，写清允许读取的样例材料和允许写入的本机绝对路径。记下返回的 `instructionId`。看到 `queued` 表示已入队。
+2. 在目标 WorkBuddy 会话中，先按实际 `sessionId` 只读预览（`markPicked:false`），核对预期的 `instructionId`、业务编号和任务内容。工具按会话筛选，预览不会锁定指令。只有能够确认该会话中只有这条获准任务可取时，才主动领取。领取后再次核对实际领到的 ID，再执行。
+3. WorkBuddy 用自己领到的同一 ID 回填结果与输出路径。收到 `done` 后，核对回执的指令 ID，打开结果文件检查位置和内容。
 
 投递或回填超时时保留本次 ID、产物和原始参数，先查原任务证据。将暂时无法确认的状态保留为待核实，避免重复投递和重做业务。两个 Skill 会指导这类恢复判断。MCP 当前没有按指令 ID 查询结果的工具，双方通过具名回执、目标会话或授权读取的单条队列记录核对。
 
@@ -132,6 +148,6 @@ WorkBuddy 在对应服务条目中增加 `env` 对象，例如 `"env":{"WB_BRIDG
 - **macOS 索引不可读**　查看 `readAccess.sessionsIndexError` 和 `paths.projectsDir`，用会话列表验证 `project-scan` 结果。空列表仍需区分无记录和路径或权限问题。
 - **搜索没有命中**　搜索覆盖近期会话及各文件的尾部，以返回的范围为准。已知会话时直接读取。
 
-本次发布包含 Skill 文稿、安装指南及可导入 ZIP。配置示例、工具参数和包内字节经过静态核对；两条 Skill 起步路线的目标客户端实装与完整行为仍待验证。用户实际使用时，模型费用与工具权限按各自客户端和当前任务处理。
+已核对公开 ZIP 的只读示例、macOS 上的 Codex Skill 加载与只读调用、WorkBuddy 已装 Skill 和工具发现。macOS 已有一次人工触发的原生交接与同 ID 回填实测。实际使用时，模型费用与工具权限按各自客户端和当前任务处理。
 
 相关官方说明见 [Codex MCP](https://developers.openai.com/codex/mcp)、[Codex Skills](https://developers.openai.com/codex/skills)、[WorkBuddy 技能管理](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)及 [WorkBuddy 自定义连接器](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)。

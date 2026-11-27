@@ -2,7 +2,9 @@
 
 **在 Codex 查 WorkBuddy 的本地会话，也可以让 WorkBuddy 接手一项任务并回填结果。**
 
-[下载源码试用](https://github.com/Tina-patentpro/workbuddy-session-bridge/archive/refs/heads/main.zip) · [看 8 秒演示](docs/demo/mcp-read-session.gif) · [实际场景与跟做](#两种用法) · [安装指南](#快速开始) · [反馈问题](https://github.com/Tina-patentpro/workbuddy-session-bridge/issues)
+- **看演示** · [8 秒查会话](docs/demo/mcp-read-session.gif) · [10 秒看文档交接](docs/demo/handoff-demo.gif)
+- **跑样例** · [本地只读演示](#先试本地只读演示)，有 Node.js 18 或更高版本即可用虚构数据试跑。
+- **接入自己的会话** · [只查历史，配置 Codex 侧](docs/installation.md#只查历史) · [交接任务，配置双端](docs/installation.md#双端交接)
 
 ## 先试本地只读演示
 
@@ -29,7 +31,7 @@
 
 **实际用法。** 在 Codex 列出 WorkBuddy 的本机会话，选中一条会话后读回实际消息，接着上次讨论继续做事。
 
-**跟做。** 在保存 WorkBuddy 会话的同一台电脑上，只需[配置 Codex 侧 Skill 和 MCP](docs/installation.md#先从-codex-开始)。在 Codex 中输入：
+**跟做。** 在保存 WorkBuddy 会话的同一台电脑上，只需[配置 Codex 侧 Skill 和 MCP](docs/installation.md#只查历史)。在 Codex 中输入：
 
 > 用会话桥列出最近五个 WorkBuddy 会话，只读取记录。把会话 ID 列出来，等我选定后读取那条会话的最后两条消息。
 
@@ -39,11 +41,13 @@
 
 **实际用法。** 在一次人工触发的文档整理中，Codex 将任务投递给指定 WorkBuddy 会话。WorkBuddy 主动领取、提交文稿并按同一指令 ID 回填。Codex 核对了回执和产物。
 
+[看 10 秒交接演示](docs/demo/handoff-demo.gif) · 已入队 → 已领取 → 已回填 → 打开文件核对。动图在临时队列中用虚构材料离线复现。
+
 [![文档交接演示：投递、领取、回填并打开 demo-summary.md 核对](docs/demo/handoff-demo.png)](docs/demo/handoff-demo.gif)
 
-[看 10 秒交接演示](docs/demo/handoff-demo.gif)。动图用虚构材料在临时队列离线复现了投递、领取、回填和文件核对。
+**跟做。** 先按[双端交接指南](docs/installation.md#双端交接)配置同一台电脑上的两个客户端。选一个专用 WorkBuddy 会话，在 Codex 中搜索其中一条近期的测试消息，再读回该消息确认会话身份。把返回的 `conversationId` 填到投递的 `sessionId`。[查找与核对目标会话 ID](docs/installation.md#查找目标会话-id)
 
-**跟做。** 先在同一台电脑上[安装与配置双端](#快速开始)，让它们使用[同一个本地队列](docs/installation.md#核对同一个队列)。选一个专用的 WorkBuddy 会话和测试输出文件。把示例里的会话 ID 和路径替换成自己的值。
+把下面的「目标会话 ID」换成刚核对的值，「测试目录」换成允许写入的本机绝对目录。第二条提示里的 `instructionId` 取自第一条的投递回执。
 
 1. 在 **Codex** 中输入：
 
@@ -60,7 +64,7 @@
 - **Codex** · [下载 Skill 0.1.0](skills/packages/codex-workbuddy-bridge-0.1.0.zip?raw=true) · [安装与配置](docs/installation.md#先从-codex-开始)
 - **WorkBuddy** · [下载 Skill 0.1.2](skills/packages/workbuddy-bridge-consumer-0.1.2.zip?raw=true) · [安装与配置](docs/installation.md#先从-workbuddy-开始)
 
-任选一端开始。安装并重开客户端后，用 `wb_bridge_info({})` 验连。需要交接任务时，再比较两端返回的 `paths.storeRoot`。[核对同一个队列](docs/installation.md#核对同一个队列)
+[只查历史](docs/installation.md#只查历史)走完 Codex 侧配置即可。[双端交接](docs/installation.md#双端交接)可从任一端先装 Skill，之后配置另一端并[核对同一个队列](docs/installation.md#核对同一个队列)。
 
 ### 配置示例
 
