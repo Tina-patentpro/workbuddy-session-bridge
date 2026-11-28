@@ -11,7 +11,10 @@
 **需要 Node.js 18 或更高版本。** 演示使用虚构会话，无需账号、Codex、WorkBuddy 或其他依赖。
 
 1. [下载 ZIP](https://github.com/Tina-patentpro/workbuddy-session-bridge/archive/refs/heads/main.zip) 并解压。
-2. 在解压后的仓库目录运行：
+2. 打开终端，进入解压后包含 `server.js` 和 `docs` 的文件夹。
+   - **macOS** · 在终端输入 `cd`，留一个空格，把该文件夹拖进终端，再按回车。
+   - **Windows PowerShell** · 运行 `Set-Location 'C:\Downloads\workbuddy-session-bridge-main'`，把引号内的示例路径换成实际解压目录。
+3. 在该目录运行：
 
    ```sh
    node docs/demo/read-only.cjs

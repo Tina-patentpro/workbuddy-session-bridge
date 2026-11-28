@@ -17,11 +17,13 @@ Skill 提供操作指引，MCP 提供会话读取和任务交接工具。连接�
 
 ## 双端交接
 
-1. 在同一台电脑上[准备 Node.js 和连接器源码](#准备本地运行环境)。两端可以共用一份源码。
-2. 安装 [Codex Skill](#先从-codex-开始) 和 [WorkBuddy 取件 Skill](#先从-workbuddy-开始)，可从任一端先装。
-3. [配置 Codex MCP](#配置-codex-mcp) 和 [WorkBuddy MCP](#配置-workbuddy-mcp)。已有 Codex 侧只读配置时，从 WorkBuddy 侧继续。
-4. 重开客户端，[核对两端指向同一个队列](#核对同一个队列)，再[查找目标会话 ID](#查找目标会话-id)。
-5. 按[首次交接步骤](#第一次使用)用无敏感信息的材料跟做一次。
+按清单从上往下做。已经从任一端开始安装时，从未完成的步骤继续。
+
+1. **准备一次** · 在同一台电脑上[准备 Node.js 和连接器源码](#准备本地运行环境)，记下 Node 和 `server.js` 的绝对路径。两端可共用这份源码。
+2. **装好 Codex** · [下载 Codex Skill 0.1.0](../skills/packages/codex-workbuddy-bridge-0.1.0.zip?raw=true) → [解压并放到 Skill 目录](#先从-codex-开始) → [配置 Codex MCP](#配置-codex-mcp)。已有 Codex 侧只读配置可以直接继续配置 WorkBuddy。
+3. **装好 WorkBuddy** · [下载 WorkBuddy 取件 Skill 0.1.2](../skills/packages/workbuddy-bridge-consumer-0.1.2.zip?raw=true) → [在客户端上传 ZIP](#先从-workbuddy-开始) → [配置 WorkBuddy MCP](#配置-workbuddy-mcp)。
+4. **核对队列与会话** · 重开两个客户端，[核对返回的队列路径一致](#核对同一个队列)，再[找出并确认目标会话 ID](#查找目标会话-id)。
+5. **跟做一次交接** · [使用虚构材料跟做](#第一次使用)，最后打开 `demo-summary.md`，同时核对回执里的指令 ID。
 
 ## 先从 Codex 开始
 
