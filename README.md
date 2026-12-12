@@ -1,3 +1,5 @@
+<a name="workbuddy-会话桥"></a>
+
 # WorkBuddy 会话桥 · 在 Codex 接着上次讨论做事
 
 上次确认了哪些改动？可以先查 WorkBuddy 的本地记录。需要另一端整理文档时，再交给指定会话，并核对它交回的文件。
@@ -77,6 +79,8 @@
 [Codex TOML](docs/installation.md#配置-codex-mcp) · [WorkBuddy JSON](docs/installation.md#配置-workbuddy-mcp) · [常见问题与排查](docs/installation.md#更新与排查)
 
 ## 使用范围与验证
+
+[包配置](package.json)标有 `private: true` 和 `MIT`，仓库根目录未附对应许可正文。复制或分发连接器与两个 Skill 压缩包前，请分别向维护者确认范围和需保留的声明。
 
 - 连接器只读本机会话，可写入自己的队列目录。消息读入客户端后，按该客户端及所用模型的配置处理。
 - 取件按 `sessionId` 筛选。只读预览使用 `markPicked:false`，预览不会锁定指令。领单前请确认目标会话中只有获准任务可取。超时先按原 ID 核对回执与产物。
