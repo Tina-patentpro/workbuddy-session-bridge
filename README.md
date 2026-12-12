@@ -1,10 +1,13 @@
-# WorkBuddy 会话桥
+# WorkBuddy 会话桥 · 在 Codex 接着上次讨论做事
 
-**在 Codex 查 WorkBuddy 的本地会话，也可以让 WorkBuddy 接手一项任务并回填结果。**
+上次确认了哪些改动？可以先查 WorkBuddy 的本地记录。需要另一端整理文档时，再交给指定会话，并核对它交回的文件。
 
-- **看演示** · [8 秒查会话](docs/demo/mcp-read-session.gif) · [10 秒看文档交接](docs/demo/handoff-demo.gif)
-- **跑样例** · [本地只读演示](#先试本地只读演示)，有 Node.js 18 或更高版本即可用虚构数据试跑。
-- **接入自己的会话** · [只查历史，配置 Codex 侧](docs/installation.md#只查历史) · [交接任务，配置双端](docs/installation.md#双端交接)
+**[用虚构数据试读两条消息](#先试本地只读演示)** · [看 8 秒查找演示](docs/demo/mcp-read-session.gif) · [看 10 秒交接演示](docs/demo/handoff-demo.gif)
+
+- **只找记录**　[在 Codex 侧配置](docs/installation.md#只查历史)，选择会话再读取。
+- **请另一端处理文档**　[配置两个客户端](docs/installation.md#双端交接)。投递后还要等 WorkBuddy 主动领取，按同一指令 ID 核对回填和产物。
+
+这是独立的本机协作工具。若只想练习怎样把一条研发留言交给代理师，可以直接[填写交接单](https://github.com/Tina-patentpro/oasis-patent-skills/blob/main/docs/inventor-handoff.md)，无需连接任何会话。
 
 ## 先试本地只读演示
 
